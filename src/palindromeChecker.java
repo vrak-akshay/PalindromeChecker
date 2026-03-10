@@ -1,27 +1,30 @@
 public class palindromeChecker {
 
-    public static void main(String[] args) {
+    private String text;
 
-        String str = "A man a plan a canal Panama";
+    public palindromeChecker(String text) {
+        this.text = text;
+    }
 
-        String normalized = str.replaceAll("\\s+", "").toLowerCase();
-
-        char[] chars = normalized.toCharArray();
-
+    public boolean checkPalindrome() {
+        char[] chars = text.toCharArray();
         int start = 0;
         int end = chars.length - 1;
-        boolean isPalindrome = true;
 
         while (start < end) {
             if (chars[start] != chars[end]) {
-                isPalindrome = false;
-                break;
+                return false;
             }
             start++;
             end--;
         }
+        return true;
+    }
 
-        if (isPalindrome) {
+    public static void main(String[] args) {
+        palindromeChecker checker = new palindromeChecker("madam");
+
+        if (checker.checkPalindrome()) {
             System.out.println("The string is a palindrome.");
         } else {
             System.out.println("The string is not a palindrome.");
